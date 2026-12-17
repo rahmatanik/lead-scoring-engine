@@ -1,0 +1,14 @@
+{
+  "max": 100,
+  "grades": { "A": 70, "B": 45, "C": 20 },
+  "halfLifeDays": 14,
+  "lastActivityField": "last_activity",
+  "rules": [
+    { "id": "decision-maker", "category": "fit", "points": 20, "when": [{ "field": "title", "op": "regex", "value": "founder|ceo|owner|director|head" }] },
+    { "id": "company-size", "category": "fit", "points": 15, "when": [{ "field": "company.size", "op": "gte", "value": 10 }] },
+    { "id": "target-country", "category": "fit", "points": 10, "when": [{ "field": "country", "op": "in", "value": ["US", "UK", "CA", "AU", "BD"] }] },
+    { "id": "pricing-page", "category": "engagement", "points": 8, "perItem": "page_views", "maxTimes": 3, "when": [{ "field": "path", "op": "contains", "value": "/pricing" }] },
+    { "id": "booked-call", "category": "engagement", "points": 30, "when": [{ "field": "tags", "op": "contains", "value": "call-booked" }] },
+    { "id": "free-email", "category": "negative", "points": -10, "when": [{ "field": "email", "op": "regex", "value": "@(gmail|yahoo|hotmail|outlook)\\." }] }
+  ]
+}
